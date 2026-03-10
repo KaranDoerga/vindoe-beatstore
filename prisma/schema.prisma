@@ -1,0 +1,71 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Beat {
+  id          String   @id @default(cuid())
+  title       String
+  slug        String   @unique
+  bpm         Int
+  key         String
+  genre       String
+  tags        String[]
+  description String?
+  previewUrl  String
+  coverImage  String
+  isFeatured  Boolean  @default(false)
+  isPublished Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  licenses License[]
+  orders   Order[]
+}
+
+model License {
+  id       String      @id @default(cuid())
+  type     LicenseType
+  name     String
+  price    Int
+  features String[]
+  beatId   String
+  beat     Beat        @relation(fields: [beatId], references: [id], onDelete: Cascade)
+  orders   Order[]
+}
+
+enum LicenseType {
+  BASIC
+  PREMIUM
+  UNLIMITED
+  EXCLUSIVE
+}
+
+model Order {
+  id              String      @id @default(cuid())
+  stripeSessionId String      @unique
+  stripePaymentId String?
+  customerEmail   String
+  customerName    String?
+  beatId          String
+  beat            Beat        @relation(fields: [beatId], references: [id])
+  licenseId       String
+  license         License     @relation(fields: [licenseId], references: [id])
+  amount          Int
+  status          OrderStatus @default(PENDING)
+  downloadToken   String?     @unique
+  downloadExpiry  DateTime?
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+}
+
+enum OrderStatus {
+  PENDING
+  COMPLETED
+  FAILED
+  REFUNDED
+}
