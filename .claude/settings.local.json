@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install @prisma/client stripe @aws-sdk/client-s3 @aws-sdk/s3-request-presigner lucide-react clsx tailwind-merge zod uuid)",
+      "Bash(npm install -D prisma @types/uuid)",
+      "Bash(npx prisma init --datasource-provider postgresql)",
+      "Bash(npx prisma generate)",
+      "Bash(npx tsc --noEmit)",
+      "Bash(npm install @prisma/adapter-pg pg)",
+      "Bash(npm install -D @types/pg)"
+    ]
+  }
+}

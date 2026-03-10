@@ -1,6 +1,5 @@
 "use client";
 
-import type { Metadata } from "next";
 import { useState } from "react";
 import { Mail, Instagram, Youtube } from "lucide-react";
 import { Input } from "@/components/ui/Input";
@@ -18,7 +17,7 @@ export default function ContactPage() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const mailtoUrl = `mailto:contact@vindoe.com?subject=${encodeURIComponent(subject || "Collaboration Inquiry")}&body=${encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`)}`;
+    const mailtoUrl = `mailto:contact@vindoe.nl?subject=${encodeURIComponent(subject || "Collaboration Inquiry")}&body=${encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`)}`;
     window.location.href = mailtoUrl;
     setSent(true);
   };
@@ -49,13 +48,13 @@ export default function ContactPage() {
               </h3>
               <div className="flex flex-col gap-4">
                 <a
-                  href="mailto:contact@vindoe.com"
+                  href="mailto:contact@vindoe.nl"
                   className="flex items-center gap-3 text-[#a0a0a0] hover:text-white transition-colors group"
                 >
                   <div className="w-9 h-9 rounded-lg bg-[#1a1a1a] border border-[#222222] flex items-center justify-center group-hover:border-[#e63946]/50 transition-colors">
                     <Mail size={16} className="text-[#e63946]" />
                   </div>
-                  <span className="text-sm">contact@vindoe.com</span>
+                  <span className="text-sm">contact@vindoe.nl</span>
                 </a>
                 <a
                   href="https://instagram.com/vindoe"
@@ -109,8 +108,8 @@ export default function ContactPage() {
                 <h3 className="text-xl font-bold text-white mb-2">Message opened</h3>
                 <p className="text-[#a0a0a0] text-sm">
                   Your email client should have opened. If not, email me directly at{" "}
-                  <a href="mailto:contact@vindoe.com" className="text-[#e63946] hover:underline">
-                    contact@vindoe.com
+                  <a href="mailto:contact@vindoe.nl" className="text-[#e63946] hover:underline">
+                    contact@vindoe.nl
                   </a>
                 </p>
               </div>
