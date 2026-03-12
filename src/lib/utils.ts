@@ -8,7 +8,7 @@ export function cn(...inputs: ClassValue[]): string {
 export function formatPrice(cents: number): string {
   return new Intl.NumberFormat("en-US", {
     style: "currency",
-    currency: "USD",
+    currency: "EUR",
     minimumFractionDigits: 0,
   }).format(cents / 100);
 }
@@ -20,7 +20,7 @@ export function slugify(text: string): string {
     .replace(/(^-|-$)/g, "");
 }
 
-export const GENRES = ["Afro", "Dancehall", "Shatta", "Basshall", "Urban"] as const;
+export const GENRES = ["Dancehall", "Kizomba", "Shatta", "Afro", "Basshall", "Urban"] as const;
 export type Genre = (typeof GENRES)[number];
 
 export const BPM_RANGES = [

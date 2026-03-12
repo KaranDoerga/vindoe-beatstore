@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Mail, Instagram, Youtube } from "lucide-react";
+import { Music, Instagram, Youtube } from "lucide-react";
 import { Input } from "@/components/ui/Input";
 import { Button } from "@/components/ui/Button";
 
@@ -48,13 +48,15 @@ export default function ContactPage() {
               </h3>
               <div className="flex flex-col gap-4">
                 <a
-                  href="mailto:contact@vindoe.nl"
+                  href="https://soundcloud.com/vindoebeats"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="flex items-center gap-3 text-[#a0a0a0] hover:text-white transition-colors group"
                 >
                   <div className="w-9 h-9 rounded-lg bg-[#1a1a1a] border border-[#222222] flex items-center justify-center group-hover:border-[#e63946]/50 transition-colors">
-                    <Mail size={16} className="text-[#e63946]" />
+                    <Music size={16} className="text-[#e63946]" />
                   </div>
-                  <span className="text-sm">contact@vindoe.nl</span>
+                  <span className="text-sm">Vindoe on Soundcloud</span>
                 </a>
                 <a
                   href="https://instagram.com/vindoe"

@@ -8,7 +8,7 @@ export function Footer() {
           {/* Brand */}
           <div>
             <div className="text-2xl font-black tracking-tight mb-3">
-              VIND<span className="text-[#e63946]">OE</span>
+              PROD<span className="text-[#e63946]">VINDOE</span>
             </div>
             <p className="text-sm text-[#a0a0a0] leading-relaxed max-w-xs">
               Premium Afro, Dancehall, Shatta, Basshall and Urban instrumentals.

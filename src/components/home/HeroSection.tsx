@@ -12,7 +12,7 @@ export function HeroSection() {
         <div className="max-w-3xl">
           {/* Genre tags */}
           <div className="flex flex-wrap gap-2 mb-8">
-            {["Afro", "Dancehall", "Shatta", "Basshall", "Urban"].map(
+            {["Dancehall", "Kizomba", "Shatta", "Afro", "Basshall", "Urban"].map(
               (genre) => (
                 <span
                   key={genre}
@@ -32,7 +32,7 @@ export function HeroSection() {
           </h1>
 
           <p className="text-lg text-[#a0a0a0] leading-relaxed max-w-xl mb-10">
-            Premium instrumentals crafted for artists who don&apos;t compromise.
+            Premium instrumentals produced by Vindoe. <br/>
             License a beat, own your sound.
           </p>
 
@@ -58,7 +58,7 @@ export function HeroSection() {
           {[
             { value: "100+", label: "Beats Available" },
             { value: "4", label: "License Tiers" },
-            { value: "5", label: "Genres" },
+            { value: "6", label: "Genres" },
           ].map((stat) => (
             <div key={stat.label}>
               <div className="text-3xl font-black text-[#e63946]">

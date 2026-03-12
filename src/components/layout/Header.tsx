@@ -7,7 +7,6 @@ import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const NAV_LINKS = [
-  { href: "/beats", label: "Beats" },
   { href: "/licensing", label: "Licensing" },
   { href: "/contact", label: "Contact" },
 ];
@@ -25,7 +24,7 @@ export function Header() {
             href="/"
             className="text-2xl font-black tracking-tight text-white hover:text-[#e63946] transition-colors"
           >
-            VIND<span className="text-[#e63946]">OE</span>
+            PROD<span className="text-[#e63946]">VINDOE</span>
           </Link>
 
           {/* Desktop nav */}
