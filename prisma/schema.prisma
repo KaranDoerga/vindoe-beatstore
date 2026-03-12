@@ -16,8 +16,9 @@ model Beat {
   genre       String
   tags        String[]
   description String?
-  previewUrl  String
-  coverImage  String
+  previewUrl    String
+  coverImage    String
+  audioFileKey  String?
   isFeatured  Boolean  @default(false)
   isPublished Boolean  @default(false)
   createdAt   DateTime @default(now())

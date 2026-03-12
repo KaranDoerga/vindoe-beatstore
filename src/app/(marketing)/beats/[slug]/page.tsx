@@ -10,7 +10,7 @@ import { Badge } from "@/components/ui/Badge";
 
 interface BeatPageProps {
   params: Promise<{ slug: string }>;
-  searchParams: Promise<{ success?: string }>;
+  searchParams: Promise<{ success?: string; session_id?: string }>;
 }
 
 export async function generateMetadata({ params }: BeatPageProps): Promise<Metadata> {
@@ -38,7 +38,24 @@ const LICENSE_ORDER = ["BASIC", "PREMIUM", "UNLIMITED", "EXCLUSIVE"];
 
 export default async function BeatPage({ params, searchParams }: BeatPageProps) {
   const { slug } = await params;
-  const { success } = await searchParams;
+  const { success, session_id } = await searchParams;
+
+  // Look up download token when user returns from Stripe
+  let downloadToken: string | null = null;
+  if (success && session_id) {
+    const order = await prisma.order.findUnique({
+      where: { stripeSessionId: session_id },
+      select: { downloadToken: true, downloadExpiry: true, status: true },
+    });
+    if (
+      order?.status === "COMPLETED" &&
+      order.downloadToken &&
+      order.downloadExpiry &&
+      order.downloadExpiry > new Date()
+    ) {
+      downloadToken = order.downloadToken;
+    }
+  }
 
   const beat = await prisma.beat.findUnique({
     where: { slug, isPublished: true },
@@ -71,9 +88,21 @@ export default async function BeatPage({ params, searchParams }: BeatPageProps) 
         {/* Success banner */}
         {success && (
           <div className="mb-8 bg-green-900/30 border border-green-700 rounded-lg px-5 py-4">
-            <p className="text-green-400 font-semibold">
-              ✓ Payment successful! Check your email for the download link.
+            <p className="text-green-400 font-semibold mb-2">
+              ✓ Payment successful! Thank you for your purchase.
             </p>
+            {downloadToken ? (
+              <a
+                href={`/api/download/${downloadToken}`}
+                className="inline-flex items-center gap-2 text-sm font-semibold text-white bg-green-700 hover:bg-green-600 px-4 py-2 rounded-lg transition-colors"
+              >
+                Download your beat
+              </a>
+            ) : (
+              <p className="text-green-300 text-sm">
+                Your download link will be sent to your email shortly. Links are valid for 48 hours.
+              </p>
+            )}
           </div>
         )}
 
