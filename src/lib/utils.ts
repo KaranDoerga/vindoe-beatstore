@@ -20,7 +20,7 @@ export function slugify(text: string): string {
     .replace(/(^-|-$)/g, "");
 }
 
-export const GENRES = ["Dancehall", "Kizomba", "Shatta", "Afro", "Basshall", "Urban"] as const;
+export const GENRES = ["Dancehall", "Kizomba", "Shatta", "Afro", "Basshall"] as const;
 export type Genre = (typeof GENRES)[number];
 
 export const BPM_RANGES = [

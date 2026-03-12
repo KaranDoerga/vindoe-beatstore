@@ -12,7 +12,7 @@ export function HeroSection() {
         <div className="max-w-3xl">
           {/* Genre tags */}
           <div className="flex flex-wrap gap-2 mb-8">
-            {["Dancehall", "Kizomba", "Shatta", "Afro", "Basshall", "Urban"].map(
+            {["Dancehall", "Kizomba", "Shatta", "Afro", "Basshall"].map(
               (genre) => (
                 <span
                   key={genre}

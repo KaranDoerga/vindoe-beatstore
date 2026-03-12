@@ -27,11 +27,11 @@ export default async function HomePage() {
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               {[
-                { genre: "Afro", desc: "Warm, rhythmic, groove-driven" },
-                { genre: "Dancehall", desc: "Authentic Jamaican riddim" },
+                { genre: "Dancehall", desc: "Authentic urban riddim" },
+                { genre: "Kizomba", desc: "Smooth, romantic, danceable" },
                 { genre: "Shatta", desc: "High-energy dance anthem" },
                 { genre: "Basshall", desc: "Sub-heavy digital chaos" },
-                { genre: "Urban", desc: "Melodic trap & street sounds" },
+                { genre: "Afro", desc: "Warm, rhythmic, African-inspired" },
               ].map(({ genre, desc }) => (
                 <div
                   key={genre}

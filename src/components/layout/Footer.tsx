@@ -11,8 +11,8 @@ export function Footer() {
               PROD<span className="text-[#e63946]">VINDOE</span>
             </div>
             <p className="text-sm text-[#a0a0a0] leading-relaxed max-w-xs">
-              Premium Afro, Dancehall, Shatta, Basshall and Urban instrumentals.
-              Built for artists who move culture.
+              Premium instrumentals produced by Vindoe.
+              License a beat, own your sound. 
             </p>
           </div>
 
