@@ -170,7 +170,7 @@ export function BeatForm({ beat }: BeatFormProps) {
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <Input
-                  label="Price (USD)"
+                  label="Price (EUR)"
                   type="number"
                   step="0.01"
                   value={license.priceStr}

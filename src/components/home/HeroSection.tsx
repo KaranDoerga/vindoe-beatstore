@@ -58,7 +58,7 @@ export function HeroSection() {
           {[
             { value: "100+", label: "Beats Available" },
             { value: "4", label: "License Tiers" },
-            { value: "6", label: "Genres" },
+            { value: "5", label: "Genres" },
           ].map((stat) => (
             <div key={stat.label}>
               <div className="text-3xl font-black text-[#e63946]">
