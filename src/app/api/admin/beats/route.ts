@@ -14,6 +14,7 @@ const beatSchema = z.object({
   description: z.string().optional(),
   previewUrl: z.string().url(),
   coverImage: z.string().url(),
+  audioFileKey: z.string().optional(),
   isFeatured: z.boolean().default(false),
   isPublished: z.boolean().default(false),
 });

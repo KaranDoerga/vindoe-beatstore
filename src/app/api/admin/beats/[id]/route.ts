@@ -13,6 +13,7 @@ const updateSchema = z.object({
   description: z.string().optional(),
   previewUrl: z.string().url().optional(),
   coverImage: z.string().url().optional(),
+  audioFileKey: z.string().optional(),
   isFeatured: z.boolean().optional(),
   isPublished: z.boolean().optional(),
 });

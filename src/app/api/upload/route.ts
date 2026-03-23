@@ -7,8 +7,11 @@ import { v4 as uuidv4 } from "uuid";
 const schema = z.object({
   filename: z.string().min(1),
   contentType: z.string().min(1),
-  folder: z.enum(["previews", "covers"]),
+  folder: z.enum(["previews", "covers", "audio"]),
 });
+
+// Folders where objects are publicly readable (no presigned GET needed)
+const PUBLIC_FOLDERS = new Set(["previews", "covers"]);
 
 export async function POST(req: NextRequest) {
   if (!(await isAdminAuthenticated())) {
@@ -24,7 +27,11 @@ export async function POST(req: NextRequest) {
 
     const url = await getPresignedPutUrl(key, contentType);
 
-    return NextResponse.json({ url, key });
+    const publicUrl = PUBLIC_FOLDERS.has(folder)
+      ? `https://${process.env.AWS_S3_BUCKET_NAME}.s3.${process.env.AWS_REGION ?? "eu-west-1"}.amazonaws.com/${key}`
+      : null;
+
+    return NextResponse.json({ url, key, publicUrl });
   } catch (err) {
     if (err instanceof z.ZodError) {
       return NextResponse.json({ error: "Invalid request" }, { status: 400 });

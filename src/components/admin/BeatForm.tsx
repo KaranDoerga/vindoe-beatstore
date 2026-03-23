@@ -1,22 +1,132 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { Input } from "@/components/ui/Input";
 import { Button } from "@/components/ui/Button";
 import { slugify, formatPrice, GENRES } from "@/lib/utils";
 import type { Beat, License } from "@/generated/prisma/client";
 
+// Beat type extended to include the new audioFileKey field (available after prisma db push)
+type BeatWithAudio = Beat & { licenses: License[]; audioFileKey?: string | null };
+
 interface BeatFormProps {
-  beat?: Beat & { licenses: License[] };
+  beat?: BeatWithAudio;
 }
 
 const DEFAULT_LICENSES = [
-  { type: "BASIC", name: "Basic", price: 2999, features: ["MP3 + WAV files", "Up to 100,000 streams", "Must credit Vindoe"] },
-  { type: "PREMIUM", name: "Premium", price: 5999, features: ["MP3 + WAV + stems", "Up to 500,000 streams", "Must credit Vindoe"] },
-  { type: "UNLIMITED", name: "Unlimited", price: 9999, features: ["MP3 + WAV + stems", "Unlimited streams", "Must credit Vindoe"] },
+  { type: "BASIC",     name: "Basic",     price: 2999,  features: ["MP3 + WAV files", "Up to 100,000 streams", "Must credit Vindoe"] },
+  { type: "PREMIUM",   name: "Premium",   price: 5999,  features: ["MP3 + WAV + stems", "Up to 500,000 streams", "Must credit Vindoe"] },
+  { type: "UNLIMITED", name: "Unlimited", price: 9999,  features: ["MP3 + WAV + stems", "Unlimited streams", "Must credit Vindoe"] },
   { type: "EXCLUSIVE", name: "Exclusive", price: 49900, features: ["Full exclusive rights", "Beat removed from store"] },
 ];
+
+// ---------------------------------------------------------------------------
+// FileUploadField
+// ---------------------------------------------------------------------------
+
+type UploadFolder = "covers" | "previews" | "audio";
+type UploadStatus = "idle" | "uploading" | "done" | "error";
+
+interface FileUploadFieldProps {
+  label: string;
+  accept: string;
+  folder: UploadFolder;
+  currentValue: string;
+  onComplete: (result: { key: string; publicUrl: string | null }) => void;
+  hint?: string;
+}
+
+function FileUploadField({ label, accept, folder, currentValue, onComplete, hint }: FileUploadFieldProps) {
+  const [status, setStatus] = useState<UploadStatus>("idle");
+  const [progress, setProgress] = useState(0);
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    setStatus("uploading");
+    setProgress(0);
+
+    try {
+      // 1. Request presigned PUT URL
+      const res = await fetch("/api/upload", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ filename: file.name, contentType: file.type, folder }),
+      });
+      if (!res.ok) throw new Error("Failed to get upload URL");
+      const { url, key, publicUrl } = await res.json();
+
+      // 2. PUT file directly to S3 with progress tracking
+      await new Promise<void>((resolve, reject) => {
+        const xhr = new XMLHttpRequest();
+        xhr.upload.onprogress = (ev) => {
+          if (ev.lengthComputable) setProgress(Math.round((ev.loaded / ev.total) * 100));
+        };
+        xhr.onload = () => (xhr.status === 200 ? resolve() : reject(new Error("S3 upload failed")));
+        xhr.onerror = () => reject(new Error("S3 upload failed"));
+        xhr.open("PUT", url);
+        xhr.setRequestHeader("Content-Type", file.type);
+        xhr.send(file);
+      });
+
+      setStatus("done");
+      onComplete({ key, publicUrl });
+    } catch {
+      setStatus("error");
+    }
+
+    // Reset so the same file can be re-selected
+    if (inputRef.current) inputRef.current.value = "";
+  };
+
+  const displayValue = currentValue
+    ? currentValue.length > 55
+      ? "…" + currentValue.slice(-45)
+      : currentValue
+    : null;
+
+  return (
+    <div className="flex flex-col gap-1.5">
+      <label className="text-sm font-medium text-[#a0a0a0]">{label}</label>
+      <div className="flex items-center gap-3">
+        <button
+          type="button"
+          onClick={() => inputRef.current?.click()}
+          disabled={status === "uploading"}
+          className="shrink-0 text-xs font-semibold px-3 py-1.5 rounded bg-[#1a1a1a] border border-[#333] text-white hover:border-[#555] disabled:opacity-50 transition-colors"
+        >
+          {status === "uploading" ? `Uploading ${progress}%` : "Choose file"}
+        </button>
+        <span className="text-xs text-[#555555] truncate min-w-0">
+          {status === "done" ? (
+            <span className="text-green-500">Uploaded successfully</span>
+          ) : status === "error" ? (
+            <span className="text-red-500">Upload failed — try again</span>
+          ) : displayValue ? (
+            displayValue
+          ) : (
+            "No file chosen"
+          )}
+        </span>
+        <input
+          ref={inputRef}
+          type="file"
+          accept={accept}
+          className="hidden"
+          onChange={handleFileChange}
+        />
+      </div>
+      {hint && <p className="text-xs text-[#555555] mt-0.5">{hint}</p>}
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// BeatForm
+// ---------------------------------------------------------------------------
 
 export function BeatForm({ beat }: BeatFormProps) {
   const router = useRouter();
@@ -25,15 +135,16 @@ export function BeatForm({ beat }: BeatFormProps) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
-  const [title, setTitle] = useState(beat?.title ?? "");
-  const [slug, setSlug] = useState(beat?.slug ?? "");
-  const [bpm, setBpm] = useState(String(beat?.bpm ?? 100));
-  const [key, setKey] = useState(beat?.key ?? "Am");
-  const [genre, setGenre] = useState(beat?.genre ?? "Afro");
-  const [tags, setTags] = useState((beat?.tags ?? []).join(", "));
+  const [title, setTitle]           = useState(beat?.title ?? "");
+  const [slug, setSlug]             = useState(beat?.slug ?? "");
+  const [bpm, setBpm]               = useState(String(beat?.bpm ?? 100));
+  const [key, setKey]               = useState(beat?.key ?? "Am");
+  const [genre, setGenre]           = useState(beat?.genre ?? "Afro");
+  const [tags, setTags]             = useState((beat?.tags ?? []).join(", "));
   const [description, setDescription] = useState(beat?.description ?? "");
   const [previewUrl, setPreviewUrl] = useState(beat?.previewUrl ?? "");
   const [coverImage, setCoverImage] = useState(beat?.coverImage ?? "");
+  const [audioFileKey, setAudioFileKey] = useState(beat?.audioFileKey ?? "");
   const [isFeatured, setIsFeatured] = useState(beat?.isFeatured ?? false);
   const [isPublished, setIsPublished] = useState(beat?.isPublished ?? false);
 
@@ -53,15 +164,15 @@ export function BeatForm({ beat }: BeatFormProps) {
     if (!isEditing) setSlug(slugify(val));
   };
 
-  const updateLicense = (index: number, key: string, value: unknown) => {
+  const updateLicense = (index: number, field: string, value: unknown) => {
     setLicenses((prev) =>
       prev.map((l, i) => {
         if (i !== index) return l;
-        if (key === "priceStr") {
+        if (field === "priceStr") {
           const num = parseFloat(value as string);
           return { ...l, priceStr: value as string, price: isNaN(num) ? 0 : Math.round(num * 100) };
         }
-        return { ...l, [key]: value };
+        return { ...l, [field]: value };
       })
     );
   };
@@ -81,14 +192,15 @@ export function BeatForm({ beat }: BeatFormProps) {
       description,
       previewUrl,
       coverImage,
+      ...(audioFileKey ? { audioFileKey } : {}),
       isFeatured,
       isPublished,
-      ...(isEditing ? {} : { licenses: licenses.map(({ type, name, price, features }) => ({ type, name, price, features })) }),
+      ...(isEditing ? {} : {
+        licenses: licenses.map(({ type, name, price, features }) => ({ type, name, price, features })),
+      }),
     };
 
-    const url = isEditing
-      ? `/api/admin/beats/${beat!.id}`
-      : "/api/admin/beats";
+    const url = isEditing ? `/api/admin/beats/${beat!.id}` : "/api/admin/beats";
     const method = isEditing ? "PUT" : "POST";
 
     const res = await fetch(url, {
@@ -151,11 +263,58 @@ export function BeatForm({ beat }: BeatFormProps) {
       </div>
 
       {/* Files */}
-      <div className="bg-[#111111] border border-[#1a1a1a] rounded-xl p-6 flex flex-col gap-4">
+      <div className="bg-[#111111] border border-[#1a1a1a] rounded-xl p-6 flex flex-col gap-6">
         <h2 className="font-bold text-sm uppercase tracking-wider text-[#555555]">Files</h2>
-        <Input label="Preview URL (MP3)" value={previewUrl} onChange={(e) => setPreviewUrl(e.target.value)} placeholder="https://..." required />
-        <Input label="Cover Image URL" value={coverImage} onChange={(e) => setCoverImage(e.target.value)} placeholder="https://..." required />
-        <p className="text-xs text-[#555555]">Upload files to S3 first via the Upload API, then paste the URL here.</p>
+
+        {/* Cover image */}
+        <div className="flex flex-col gap-2">
+          <FileUploadField
+            label="Cover Image"
+            accept="image/jpeg,image/png,image/webp"
+            folder="covers"
+            currentValue={coverImage}
+            onComplete={({ publicUrl }) => { if (publicUrl) setCoverImage(publicUrl); }}
+          />
+          <Input
+            label=""
+            placeholder="Or paste image URL"
+            value={coverImage}
+            onChange={(e) => setCoverImage(e.target.value)}
+            required
+          />
+        </div>
+
+        {/* Preview audio */}
+        <div className="flex flex-col gap-2">
+          <FileUploadField
+            label="Preview Audio (MP3)"
+            accept="audio/mpeg,audio/mp3,audio/*"
+            folder="previews"
+            currentValue={previewUrl}
+            onComplete={({ publicUrl }) => { if (publicUrl) setPreviewUrl(publicUrl); }}
+            hint="Short clip played on the beat page. Should be watermarked."
+          />
+          <Input
+            label=""
+            placeholder="Or paste audio URL"
+            value={previewUrl}
+            onChange={(e) => setPreviewUrl(e.target.value)}
+            required
+          />
+        </div>
+
+        {/* Full audio download */}
+        <FileUploadField
+          label="Full Audio (customer download)"
+          accept="audio/mpeg,audio/mp3,audio/wav,audio/x-wav,audio/*"
+          folder="audio"
+          currentValue={audioFileKey}
+          onComplete={({ key }) => setAudioFileKey(key)}
+          hint="Full-quality file delivered after purchase. Stored privately — customers access via a time-limited link."
+        />
+        {audioFileKey && (
+          <p className="text-xs text-[#555555] -mt-4">S3 key: {audioFileKey}</p>
+        )}
       </div>
 
       {/* Licenses — only shown for new beats */}
