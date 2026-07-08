@@ -27,7 +27,7 @@ export default async function BeatsPage({ searchParams }: BeatsPageProps) {
   const where: Prisma.BeatWhereInput = { isPublished: true };
 
   if (genre && genre !== "all") {
-    where.genre = genre;
+    where.genres = { has: genre };
   }
 
   if (bpm && bpm !== "all") {

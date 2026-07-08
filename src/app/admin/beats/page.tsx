@@ -49,7 +49,7 @@ export default async function AdminBeatsPage() {
                   <div className="font-semibold text-white">{beat.title}</div>
                   <div className="text-xs text-[#555555]">{beat.slug}</div>
                 </td>
-                <td className="px-5 py-3 text-[#a0a0a0]">{beat.genre}</td>
+                <td className="px-5 py-3 text-[#a0a0a0]">{beat.genres.join(", ")}</td>
                 <td className="px-5 py-3 text-[#a0a0a0]">{beat.bpm}</td>
                 <td className="px-5 py-3 text-white">
                   {beat.licenses[0] ? formatPrice(beat.licenses[0].price) : "—"}

@@ -10,7 +10,7 @@ export async function GET(req: NextRequest) {
 
   const where: Prisma.BeatWhereInput = { isPublished: true };
 
-  if (genre && genre !== "all") where.genre = genre;
+  if (genre && genre !== "all") where.genres = { has: genre };
 
   if (bpm && bpm !== "all") {
     const [min, max] = bpm.split("-").map(Number);

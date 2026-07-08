@@ -13,14 +13,14 @@ model Beat {
   slug        String   @unique
   bpm         Int
   key         String
-  genre       String
+  genres      String[]
   tags        String[]
   description String?
   previewUrl    String
   coverImage    String
   audioFileKey  String?
-  isFeatured  Boolean  @default(false)
-  isPublished Boolean  @default(false)
+  isFeatured  Boolean  @default(true)
+  isPublished Boolean  @default(true)
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 

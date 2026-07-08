@@ -43,7 +43,7 @@ export async function POST(req: NextRequest) {
             unit_amount: license.price,
             product_data: {
               name: `${beat.title} — ${license.name} License`,
-              description: `${beat.genre} · ${beat.bpm} BPM · Key of ${beat.key}`,
+              description: `${beat.genres.join(", ")} · ${beat.bpm} BPM · Key of ${beat.key}`,
               images: beat.coverImage.startsWith("http")
                 ? [beat.coverImage]
                 : [],

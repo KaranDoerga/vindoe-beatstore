@@ -30,7 +30,7 @@ export interface AdminBeatInput {
   slug: string;
   bpm: number;
   key: string;
-  genre: string;
+  genres: string[];
   tags: string[];
   description?: string;
   previewUrl: string;

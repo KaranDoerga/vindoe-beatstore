@@ -98,7 +98,11 @@ export function BeatCard({ beat }: BeatCardProps) {
         <div className="p-4">
           <div className="flex items-start justify-between gap-2 mb-2">
             <h3 className="font-bold text-white truncate">{beat.title}</h3>
-            <Badge variant="accent">{beat.genre}</Badge>
+            <div className="flex flex-wrap gap-1 justify-end">
+              {beat.genres.map((genre) => (
+                <Badge key={genre} variant="accent">{genre}</Badge>
+              ))}
+            </div>
           </div>
           <div className="flex items-center justify-between text-xs text-[#a0a0a0]">
             <span>{beat.bpm} BPM · {beat.key}</span>

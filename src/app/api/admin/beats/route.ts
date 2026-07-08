@@ -9,14 +9,14 @@ const beatSchema = z.object({
   slug: z.string().optional(),
   bpm: z.number().int().positive(),
   key: z.string().min(1),
-  genre: z.string().min(1),
+  genres: z.array(z.string()).min(1),
   tags: z.array(z.string()),
   description: z.string().optional(),
   previewUrl: z.string().url(),
   coverImage: z.string().url(),
   audioFileKey: z.string().optional(),
-  isFeatured: z.boolean().default(false),
-  isPublished: z.boolean().default(false),
+  isFeatured: z.boolean().default(true),
+  isPublished: z.boolean().default(true),
 });
 
 const licenseSchema = z.object({

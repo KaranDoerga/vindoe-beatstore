@@ -8,7 +8,7 @@ const updateSchema = z.object({
   slug: z.string().min(1).optional(),
   bpm: z.number().int().positive().optional(),
   key: z.string().min(1).optional(),
-  genre: z.string().min(1).optional(),
+  genres: z.array(z.string()).min(1).optional(),
   tags: z.array(z.string()).optional(),
   description: z.string().optional(),
   previewUrl: z.string().url().optional(),

@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: BeatPageProps): Promise<Metad
   if (!beat) return {};
   return {
     title: beat.title,
-    description: beat.description ?? `${beat.title} — ${beat.genre} instrumental by Vindoe. ${beat.bpm} BPM, Key of ${beat.key}.`,
+    description: beat.description ?? `${beat.title} — ${beat.genres.join(", ")} instrumental by Vindoe. ${beat.bpm} BPM, Key of ${beat.key}.`,
     openGraph: {
       images: [beat.coverImage],
     },
@@ -126,7 +126,9 @@ export default async function BeatPage({ params, searchParams }: BeatPageProps) 
           {/* Right: Metadata */}
           <div>
             <div className="flex flex-wrap gap-2 mb-4">
-              <Badge variant="accent">{beat.genre}</Badge>
+              {beat.genres.map((genre) => (
+                <Badge key={genre} variant="accent">{genre}</Badge>
+              ))}
               {beat.tags.map((tag) => (
                 <Badge key={tag} variant="default">
                   {tag}
@@ -149,7 +151,7 @@ export default async function BeatPage({ params, searchParams }: BeatPageProps) 
               {[
                 { icon: Clock, label: "BPM", value: String(beat.bpm) },
                 { icon: Music, label: "Key", value: beat.key },
-                { icon: Hash, label: "Genre", value: beat.genre },
+                { icon: Hash, label: "Genre", value: beat.genres.join(", ") },
               ].map(({ icon: Icon, label, value }) => (
                 <div
                   key={label}

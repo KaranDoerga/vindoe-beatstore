@@ -61,7 +61,7 @@ const BEATS = [
     slug: "lagos-nights",
     bpm: 98,
     key: "Am",
-    genre: "Afro",
+    genres: ["Afro"],
     tags: ["afrobeats", "late-night", "vibes", "melodic"],
     description:
       "A smooth Afrobeats instrumental with warm percussion, bright guitars, and hypnotic melodies. Perfect for laid-back anthems.",
@@ -76,7 +76,7 @@ const BEATS = [
     slug: "shatta-wave",
     bpm: 115,
     key: "Dm",
-    genre: "Shatta",
+    genres: ["Shatta"],
     tags: ["shatta", "dancehall", "energy", "riddim"],
     description:
       "High-energy Shatta riddim with punchy 808s, bright synths, and an infectious groove. Built for the dancefloor.",
@@ -91,7 +91,7 @@ const BEATS = [
     slug: "kingston-riddim",
     bpm: 88,
     key: "Fm",
-    genre: "Dancehall",
+    genres: ["Dancehall"],
     tags: ["dancehall", "reggae", "classic", "roots"],
     description:
       "Classic Dancehall vibes with deep bass, choppy guitars, and authentic riddim patterns. Straight from the yard.",
@@ -107,7 +107,7 @@ const BEATS = [
     slug: "bass-drop",
     bpm: 140,
     key: "Cm",
-    genre: "Basshall",
+    genres: ["Basshall"],
     tags: ["basshall", "bass", "dark", "heavy"],
     description:
       "Dark Basshall banger with sub-heavy bass, digital percussion, and menacing synth stabs. Not for the faint-hearted.",
@@ -122,7 +122,7 @@ const BEATS = [
     slug: "urban-dreams",
     bpm: 105,
     key: "Gm",
-    genre: "Urban",
+    genres: ["Trap"],
     tags: ["urban", "trap", "melodic", "emotional"],
     description:
       "Melodic urban trap with lush pads, intricate hi-hat patterns, and deep 808 bass. Cinematic and emotional.",
