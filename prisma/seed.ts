@@ -62,7 +62,7 @@ const BEATS = [
     bpm: 98,
     key: "Am",
     genres: ["Afro"],
-    tags: ["afrobeats", "late-night", "vibes", "melodic"],
+    tags: ["Rema", "Burna Boy"],
     description:
       "A smooth Afrobeats instrumental with warm percussion, bright guitars, and hypnotic melodies. Perfect for laid-back anthems.",
     previewUrl:
@@ -77,7 +77,7 @@ const BEATS = [
     bpm: 115,
     key: "Dm",
     genres: ["Shatta"],
-    tags: ["shatta", "dancehall", "energy", "riddim"],
+    tags: ["Shatta Wale", "Stonebwoy"],
     description:
       "High-energy Shatta riddim with punchy 808s, bright synths, and an infectious groove. Built for the dancefloor.",
     previewUrl:
@@ -92,7 +92,7 @@ const BEATS = [
     bpm: 88,
     key: "Fm",
     genres: ["Dancehall"],
-    tags: ["dancehall", "reggae", "classic", "roots"],
+    tags: ["Vybz Kartel", "Popcaan"],
     description:
       "Classic Dancehall vibes with deep bass, choppy guitars, and authentic riddim patterns. Straight from the yard.",
     previewUrl:
@@ -108,7 +108,7 @@ const BEATS = [
     bpm: 140,
     key: "Cm",
     genres: ["Basshall"],
-    tags: ["basshall", "bass", "dark", "heavy"],
+    tags: ["Boef", "Ronnie Flex"],
     description:
       "Dark Basshall banger with sub-heavy bass, digital percussion, and menacing synth stabs. Not for the faint-hearted.",
     previewUrl:
@@ -123,7 +123,7 @@ const BEATS = [
     bpm: 105,
     key: "Gm",
     genres: ["Trap"],
-    tags: ["urban", "trap", "melodic", "emotional"],
+    tags: ["Broederliefde", "Lijpe", "Frenna"],
     description:
       "Melodic urban trap with lush pads, intricate hi-hat patterns, and deep 808 bass. Cinematic and emotional.",
     previewUrl:

@@ -142,7 +142,6 @@ export function BeatForm({ beat }: BeatFormProps) {
   const [key, setKey]               = useState(beat?.key ?? "Am");
   const [genres, setGenres]         = useState<string[]>(beat?.genres ?? ["Afro"]);
   const [tags, setTags]             = useState((beat?.tags ?? []).join(", "));
-  const [description, setDescription] = useState(beat?.description ?? "");
   const [previewUrl, setPreviewUrl] = useState(beat?.previewUrl ?? "");
   const [coverImage, setCoverImage] = useState(beat?.coverImage ?? "");
   const [audioFileKey, setAudioFileKey] = useState(beat?.audioFileKey ?? "");
@@ -178,7 +177,6 @@ export function BeatForm({ beat }: BeatFormProps) {
       key,
       genres,
       tags: tags.split(",").map((t) => t.trim()).filter(Boolean),
-      description,
       previewUrl,
       coverImage,
       ...(audioFileKey ? { audioFileKey } : {}),
@@ -258,17 +256,12 @@ export function BeatForm({ beat }: BeatFormProps) {
             })}
           </div>
         </div>
-        <Input label="Tags (comma-separated)" value={tags} onChange={(e) => setTags(e.target.value)} placeholder="afrobeats, vibes, melodic" />
-        <div className="flex flex-col gap-1.5">
-          <label className="text-sm font-medium text-[#a0a0a0]">Description</label>
-          <textarea
-            value={description}
-            onChange={(e) => setDescription(e.target.value)}
-            rows={3}
-            className="bg-[#111111] border border-[#222222] text-white rounded px-3 py-2.5 text-sm focus:outline-none focus:border-[#e63946] resize-none"
-            placeholder="Describe the vibe of this beat..."
-          />
-        </div>
+        <Input
+          label="Tags — artists this beat is based on (comma-separated)"
+          value={tags}
+          onChange={(e) => setTags(e.target.value)}
+          placeholder="Broederliefde, Lijpe, Frenna"
+        />
       </div>
 
       {/* Files */}
