@@ -59,7 +59,7 @@ export default function ContactPage() {
                   <span className="text-sm">Vindoe on Soundcloud</span>
                 </a>
                 <a
-                  href="https://instagram.com/vindoe"
+                  href="https://instagram.com/vindoe__/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-3 text-[#a0a0a0] hover:text-white transition-colors group"
@@ -67,7 +67,7 @@ export default function ContactPage() {
                   <div className="w-9 h-9 rounded-lg bg-[#1a1a1a] border border-[#222222] flex items-center justify-center group-hover:border-[#e63946]/50 transition-colors">
                     <Instagram size={16} className="text-[#e63946]" />
                   </div>
-                  <span className="text-sm">@vindoe</span>
+                  <span className="text-sm">Vindoe on Instagram</span>
                 </a>
                 <a
                   href="https://youtube.com/@vindoe"
