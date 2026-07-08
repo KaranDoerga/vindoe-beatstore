@@ -2,9 +2,10 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { Input } from "@/components/ui/Input";
 import { Button } from "@/components/ui/Button";
-import { Lock } from "lucide-react";
+import { Lock, ArrowLeft } from "lucide-react";
 
 export default function AdminLoginPage() {
   const router = useRouter();
@@ -65,6 +66,14 @@ export default function AdminLoginPage() {
             Sign In
           </Button>
         </form>
+
+        <Link
+          href="/"
+          className="mt-6 flex items-center justify-center gap-2 text-sm text-[#555555] hover:text-white transition-colors"
+        >
+          <ArrowLeft size={14} />
+          Back to Home
+        </Link>
       </div>
     </div>
   );

@@ -10,20 +10,6 @@ export function HeroSection() {
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
         <div className="max-w-3xl">
-          {/* Genre tags */}
-          <div className="flex flex-wrap gap-2 mb-8">
-            {["Dancehall", "Kizomba", "Shatta", "Afro", "Basshall"].map(
-              (genre) => (
-                <span
-                  key={genre}
-                  className="text-xs font-medium px-3 py-1 rounded-full border border-[#222222] text-[#a0a0a0] uppercase tracking-wider"
-                >
-                  {genre}
-                </span>
-              )
-            )}
-          </div>
-
           {/* Headline */}
           <h1 className="text-5xl sm:text-6xl lg:text-7xl font-black leading-none tracking-tight mb-6">
             BEATS THAT
@@ -58,7 +44,6 @@ export function HeroSection() {
           {[
             { value: "100+", label: "Beats Available" },
             { value: "4", label: "License Tiers" },
-            { value: "5", label: "Genres" },
           ].map((stat) => (
             <div key={stat.label}>
               <div className="text-3xl font-black text-[#e63946]">

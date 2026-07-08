@@ -64,7 +64,10 @@ export function Footer() {
 
         <div className="mt-10 pt-8 border-t border-[#1a1a1a] flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-xs text-[#555555]">
-            © {new Date().getFullYear()} Vindoe. All rights reserved.
+            <Link href="/admin/login" className="no-underline">
+              ©
+            </Link>{" "}
+            {new Date().getFullYear()} Vindoe. All rights reserved.
           </p>
           <p className="text-xs text-[#555555]">
             Unauthorized use of these beats without a license is prohibited.
