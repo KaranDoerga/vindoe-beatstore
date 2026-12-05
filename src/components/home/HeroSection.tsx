@@ -14,7 +14,7 @@ export function HeroSection() {
           <h1 className="text-5xl sm:text-6xl lg:text-7xl font-black leading-none tracking-tight mb-6">
             BEATS THAT
             <br />
-            <span className="text-[#e63946]">MOVE</span> ASS.
+            <span className="text-[#e63946]">MOVE</span> CULTURE.
           </h1>
 
           <p className="text-lg text-[#a0a0a0] leading-relaxed max-w-xl mb-10">
